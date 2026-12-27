@@ -33,6 +33,12 @@ export const en = {
   'wrong.thorny_twig': 'Ouch, too prickly!',
   'wrong.big_leaf': "Leaves don't stick to walls!",
   'wrong.not_mine': 'Not for this nest!',
+
+  'gather.hint': 'Tap to fly, hold to glide!',
+  'gather.later': 'Later!',
+  'gather.full': 'Beak is full!',
+  'gather.enough': 'Nest has enough!',
+  'gather.to_nest': 'Fly to the nest!',
 } as const;
 
 export type StringKey = keyof typeof en;
@@ -72,4 +78,10 @@ export const de: Record<StringKey, string> = {
   'wrong.thorny_twig': 'Autsch, zu stachelig!',
   'wrong.big_leaf': 'Blätter kleben nicht an Wänden!',
   'wrong.not_mine': 'Nicht für dieses Nest!',
+
+  'gather.hint': 'Tippen zum Fliegen, halten zum Gleiten!',
+  'gather.later': 'Später!',
+  'gather.full': 'Schnabel ist voll!',
+  'gather.enough': 'Das Nest hat genug!',
+  'gather.to_nest': 'Flieg zum Nest!',
 };

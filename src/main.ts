@@ -5,6 +5,7 @@ import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from './config';
 import { BootScene } from './scenes/BootScene';
 import { ChooseScene } from './scenes/ChooseScene';
+import { GatherScene } from './scenes/GatherScene';
 import { RotateOverlay } from './scenes/RotateOverlay';
 import { TitleScene } from './scenes/TitleScene';
 
@@ -21,7 +22,7 @@ async function start(): Promise<void> {
     backgroundColor: '#CFE8F5',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     physics: { default: 'arcade', arcade: { gravity: { x: 0, y: 0 } } },
-    scene: [BootScene, TitleScene, ChooseScene, RotateOverlay],
+    scene: [BootScene, TitleScene, ChooseScene, GatherScene, RotateOverlay],
   });
 }
 

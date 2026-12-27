@@ -53,8 +53,10 @@ export function hearts(scene: Phaser.Scene, x: number, y: number, count = 4): vo
   }
 }
 
-/** Squash-and-stretch relative to the target's current scale (keeps a flipped facing). */
+/** Squash-and-stretch relative to the target's resting scale. Never stacks. */
 export function squash(scene: Phaser.Scene, target: Phaser.GameObjects.Container, amount = 0.2): void {
+  if (target.getData('squashing')) return;
+  target.setData('squashing', true);
   const sx = target.scaleX;
   const sy = target.scaleY;
   scene.tweens.add({
@@ -64,10 +66,25 @@ export function squash(scene: Phaser.Scene, target: Phaser.GameObjects.Container
     duration: 90,
     yoyo: true,
     ease: 'Quad.easeOut',
-    onComplete: () => target.setScale(sx, sy),
+    onComplete: () => {
+      target.setData('squashing', false);
+      target.setScale(sx, sy);
+    },
   });
 }
 
 export function wiggle(scene: Phaser.Scene, target: Phaser.GameObjects.Container): void {
-  scene.tweens.add({ targets: target, angle: { from: -10, to: 10 }, duration: 80, yoyo: true, repeat: 2, onComplete: () => target.setAngle(0) });
+  if (target.getData('wiggling')) return;
+  target.setData('wiggling', true);
+  scene.tweens.add({
+    targets: target,
+    angle: { from: -10, to: 10 },
+    duration: 80,
+    yoyo: true,
+    repeat: 2,
+    onComplete: () => {
+      target.setAngle(0);
+      target.setData('wiggling', false);
+    },
+  });
 }

@@ -1,5 +1,6 @@
 import { BIRDS } from '../data/birds';
 import type { BirdDef, BirdId, MaterialId } from '../data/types';
+import type { StringKey } from '../i18n/strings';
 
 export const CARRY_LIMIT = 2;
 const LAYER_COUNT = 3;
@@ -13,7 +14,8 @@ export interface RoundState {
 }
 
 export type MaterialStatus = 'needed' | 'locked' | 'done' | 'wrong';
-export type WrongMessageKey = `wrong.${MaterialId}` | 'wrong.not_mine';
+/** Every wrong item has a `wrong.<id>` message (checked by the word-list tests). */
+export type WrongMessageKey = Extract<StringKey, `wrong.${string}`>;
 
 export type PickupResult =
   | { kind: 'picked' }
@@ -43,7 +45,7 @@ export function materialStatus(s: RoundState, m: MaterialId): MaterialStatus {
 export function tryPickup(s: RoundState, m: MaterialId): { state: RoundState; result: PickupResult } {
   const status = materialStatus(s, m);
   if (status === 'wrong') {
-    const messageKey: WrongMessageKey = bird(s).wrongItems.includes(m) ? `wrong.${m}` : 'wrong.not_mine';
+    const messageKey = (bird(s).wrongItems.includes(m) ? `wrong.${m}` : 'wrong.not_mine') as WrongMessageKey;
     return { state: s, result: { kind: 'wrong', messageKey } };
   }
   if (status === 'locked') return { state: s, result: { kind: 'locked' } };

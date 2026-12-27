@@ -1,7 +1,6 @@
 import Phaser from 'phaser';
 import { sfx } from '../audio/sfx';
 import { drawBird } from '../art/bird';
-import { squash } from '../art/fx';
 import { drawNest } from '../art/nest';
 import { REGION_PALETTE } from '../art/palette';
 import { cloud } from '../art/scenery';
@@ -59,7 +58,6 @@ export class ChooseScene extends Phaser.Scene {
       card.on('pointerup', () => {
         this.selected = id;
         sfx.play(`chirp_${id}`);
-        squash(this, card, 0.06);
         refresh();
       });
       cards.push(card);

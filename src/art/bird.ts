@@ -20,6 +20,8 @@ const LOOKS: Record<BirdId, BirdLook> = {
 
 export interface BirdSprite {
   container: Phaser.GameObjects.Container;
+  /** The inner body: squash/wiggle this one so facing (outer scale) is never disturbed. */
+  body: Phaser.GameObjects.Container;
   setGliding(on: boolean): void;
   flap(): void;
   blink(): void;
@@ -101,6 +103,7 @@ export function drawBird(scene: Phaser.Scene, id: BirdId, x: number, y: number, 
 
   return {
     container: c,
+    body: inner,
     setGliding(on) {
       if (on === gliding) return;
       gliding = on;
