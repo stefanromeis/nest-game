@@ -70,6 +70,7 @@ export class GatherScene extends Phaser.Scene {
   private leaving = false;
   private groundY = 0;
   private taps = 0;
+  private nestHintUntil = 0;
   private space?: Phaser.Input.Keyboard.Key;
 
   constructor() {
@@ -82,6 +83,9 @@ export class GatherScene extends Phaser.Scene {
     this.items = [];
     this.leaving = false;
     this.taps = 0;
+    this.tapQueued = false;
+    this.wasGrounded = false;
+    this.nestHintUntil = 0;
     this.velocity = { vx: 0, vy: 0, gliding: false, facing: data.fromBuild ? -1 : 1 };
 
     this.groundY = drawLandscape(this, this.bird.region, WORLD_WIDTH, GAME_HEIGHT);
@@ -166,7 +170,8 @@ export class GatherScene extends Phaser.Scene {
     const g = this.add.graphics();
     let y: number;
     if (region === 'garden') {
-      y = this.groundY - 112;
+      // the stump stands on the ground; its nook is low down
+      y = this.groundY - 150;
     } else if (region === 'savanna') {
       y = 330;
       g.fillStyle(0x6b4e2e);
@@ -314,7 +319,14 @@ export class GatherScene extends Phaser.Scene {
   }
 
   private reachNest(): void {
-    if (this.leaving || this.round.carried.length === 0) return;
+    if (this.leaving) return;
+    if (this.round.carried.length === 0) {
+      if (this.time.now > this.nestHintUntil) {
+        this.nestHintUntil = this.time.now + MESSAGE_COOLDOWN_MS * 2;
+        this.hud.bubble(this.sprite.container.x, this.sprite.container.y, 'gather.bring');
+      }
+      return;
+    }
     this.leaving = true;
     sfx.play(`chirp_${this.bird.id}`);
     this.cameras.main.fadeOut(300, 255, 255, 255);

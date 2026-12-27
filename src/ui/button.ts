@@ -33,7 +33,13 @@ export function makeButton(
   // Container hit areas are measured from the container's top-left corner.
   c.setInteractive(new Phaser.Geom.Rectangle(0, 0, w, h), Phaser.Geom.Rectangle.Contains);
   c.input!.cursor = 'pointer';
+  // Only a press that started on the button counts: a finger sliding on (e.g. while gliding) does nothing.
+  let pressed = false;
+  c.on('pointerdown', () => (pressed = true));
+  c.on('pointerout', () => (pressed = false));
   c.on('pointerup', () => {
+    if (!pressed) return;
+    pressed = false;
     sfx.play('click');
     squash(scene, c, 0.08);
     onTap();
@@ -64,8 +70,16 @@ export function makeIconButton(
     paint(icon);
   };
   repaint();
+  let pressed = false;
+  c.on('pointerdown', (_p: Phaser.Input.Pointer, _x: number, _y: number, e: Phaser.Types.Input.EventData) => {
+    e.stopPropagation();
+    pressed = true;
+  });
+  c.on('pointerout', () => (pressed = false));
   c.on('pointerup', (_p: Phaser.Input.Pointer, _x: number, _y: number, e: Phaser.Types.Input.EventData) => {
     e.stopPropagation();
+    if (!pressed) return;
+    pressed = false;
     onTap();
     sfx.play('click');
     repaint();

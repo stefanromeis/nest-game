@@ -8,6 +8,7 @@ import { drawLandscape } from '../art/scenery';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config';
 import { makeButton } from '../ui/button';
 import { addHud } from '../ui/hud';
+import { goTo } from '../ui/nav';
 import { textFor } from '../ui/text';
 
 export class TitleScene extends Phaser.Scene {
@@ -32,7 +33,7 @@ export class TitleScene extends Phaser.Scene {
       sfx.unlock();
       sfx.play('chirp_robin');
       hearts(this, GAME_WIDTH / 2, 560);
-      this.time.delayedCall(350, () => this.scene.start('choose'));
+      this.time.delayedCall(350, () => goTo(this, 'choose'));
     }, { width: 320, height: 96, size: 48, colour: 0xe8724a });
     this.tweens.add({ targets: play, scale: 1.06, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
 

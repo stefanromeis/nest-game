@@ -4,6 +4,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from '../config';
 import { CREDITS } from '../data/credits';
 import { makeButton } from '../ui/button';
 import { addHud } from '../ui/hud';
+import { goTo } from '../ui/nav';
 import { makeText, textFor } from '../ui/text';
 
 const LIST_TOP = 170;
@@ -40,7 +41,7 @@ export class AboutScene extends Phaser.Scene {
       });
     }
 
-    makeButton(this, GAME_WIDTH / 2, GAME_HEIGHT - 70, 'about.back', () => this.scene.start('choose'));
+    makeButton(this, GAME_WIDTH / 2, GAME_HEIGHT - 70, 'about.back', () => goTo(this, 'choose'));
     addHud(this);
   }
 }

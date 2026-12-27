@@ -10,6 +10,7 @@ import type { BirdId } from '../data/types';
 import { createRound } from '../logic/round';
 import { makeButton, makeIconButton } from '../ui/button';
 import { addHud } from '../ui/hud';
+import { goTo } from '../ui/nav';
 import { textFor } from '../ui/text';
 
 const CARD_W = 330;
@@ -71,7 +72,7 @@ export class ChooseScene extends Phaser.Scene {
     refresh();
 
     makeButton(this, GAME_WIDTH / 2, 640, 'choose.start', () => {
-      this.scene.start('gather', { round: createRound(this.selected) });
+      goTo(this, 'gather', { round: createRound(this.selected) });
     }, { width: 360, height: 88, size: 40, colour: 0xe8724a });
 
     addHud(this);
@@ -85,7 +86,7 @@ export class ChooseScene extends Phaser.Scene {
         g.fillCircle(0, -13, 5);
         g.fillRoundedRect(-4.5, -4, 9, 22, 4);
       },
-      () => this.scene.start('about'),
+      () => goTo(this, 'about'),
     );
   }
 }

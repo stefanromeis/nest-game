@@ -56,12 +56,27 @@ const ROBIN: NestDesign = {
     { x: 0, y: 0, rx: 56, ry: 18 },
   ],
   site(g) {
-    g.lineStyle(26, 0x7a5638);
-    g.lineBetween(0, 140, -20, 40);
-    g.lineStyle(18, 0x7a5638);
-    g.lineBetween(-20, 40, -130, -60);
-    g.lineBetween(-10, 50, 120, -40);
-    for (const [x, y] of [[-120, -70], [-90, -50], [115, -55], [90, -30]] as const) leaf(g, x, y, 34, 18, -30, 0x6fae4a);
+    // Robins nest low down in a sheltered nook: here a hollow in an old ivy-covered stump.
+    const bark = 0x7a5638;
+    g.fillStyle(bark);
+    g.fillRoundedRect(-150, -30, 300, 230, 40);
+    // broken, uneven top rim of the stump
+    g.fillTriangle(-150, -10, -110, -70, -60, -20);
+    g.fillTriangle(60, -20, 115, -62, 150, -10);
+    // bark grooves
+    g.lineStyle(4, 0x664629);
+    for (const x of [-110, -60, 60, 110]) g.lineBetween(x, 60, x + (x > 0 ? 6 : -6), 190);
+    // the sheltered hollow the nest sits in
+    g.fillStyle(0x4a3220);
+    g.fillEllipse(0, 18, 230, 96);
+    // ivy climbing over the stump and framing the nook
+    const ivy = (x: number, y: number, a: number) => leaf(g, x, y, 30, 24, a, 0x4f8f3a);
+    const ivyLight = (x: number, y: number, a: number) => leaf(g, x, y, 24, 18, a, 0x6fae4a);
+    for (const [x, y, a] of [[-140, -40, -40], [-150, 10, 200], [-128, 60, 160], [-140, 120, 200], [-100, 160, 120],
+      [140, -36, 220], [150, 20, -20], [130, 80, 20], [145, 140, -30], [104, 176, 60]] as const) ivy(x, y, a);
+    for (const [x, y, a] of [[-118, -56, -70], [-120, 100, 150], [122, -50, 250], [118, 110, 30], [-80, 190, 90], [70, 194, 80]] as const) {
+      ivyLight(x, y, a);
+    }
   },
   piece(g, layer, i, rnd) {
     if (layer === 0) {

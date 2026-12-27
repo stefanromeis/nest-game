@@ -64,6 +64,7 @@ export class BuildScene extends Phaser.Scene {
       .setDepth(50);
 
     addHud(this);
+    this.input.dragDistanceThreshold = 8;
     this.input.on('drag', this.onDrag, this);
     this.input.on('dragend', this.onDragEnd, this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -109,9 +110,14 @@ export class BuildScene extends Phaser.Scene {
       item.setInteractive(new Phaser.Geom.Rectangle(-20, -20, 96, 96), Phaser.Geom.Rectangle.Contains);
       this.input.setDraggable(item);
       item.on('pointerdown', () => sfx.play('pop'));
-      this.tweens.add({ targets: item, y: TRAY_Y - 6, duration: 700 + i * 120, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      this.bob(item);
       this.trayItems.push(item);
     });
+  }
+
+  private bob(item: Phaser.GameObjects.Container): void {
+    const home = item.getData('home') as { x: number; y: number };
+    this.tweens.add({ targets: item, y: home.y - 6, duration: 700 + Math.random() * 300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 
   private onDrag(_p: Phaser.Input.Pointer, obj: Phaser.GameObjects.Container, x: number, y: number): void {
@@ -169,8 +175,20 @@ export class BuildScene extends Phaser.Scene {
 
   private sendHome(obj: Phaser.GameObjects.Container): void {
     const home = obj.getData('home') as { x: number; y: number };
-    sfx.play('boing');
-    this.tweens.add({ targets: obj, x: home.x, y: home.y, scale: 1.4, duration: 300, ease: 'Back.easeOut', onComplete: () => obj.setDepth(0) });
+    // A real miss gets a boing; a tap that barely moved the item just settles back.
+    if (Phaser.Math.Distance.Between(obj.x, obj.y, home.x, home.y) > 30) sfx.play('boing');
+    this.tweens.add({
+      targets: obj,
+      x: home.x,
+      y: home.y,
+      scale: 1.4,
+      duration: 300,
+      ease: 'Back.easeOut',
+      onComplete: () => {
+        obj.setDepth(0);
+        if (obj.active && !this.finished) this.bob(obj);
+      },
+    });
   }
 
   private layerDone(): void {

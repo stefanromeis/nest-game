@@ -11,6 +11,7 @@ import type { BirdId } from '../data/types';
 import { createRound } from '../logic/round';
 import { makeButton } from '../ui/button';
 import { addHud } from '../ui/hud';
+import { goTo } from '../ui/nav';
 import { textFor } from '../ui/text';
 
 const STAGE_X = GAME_WIDTH / 2;
@@ -107,7 +108,6 @@ export class HatchScene extends Phaser.Scene {
   }
 
   private leave(key: 'gather' | 'choose', data?: object): void {
-    this.cameras.main.fadeOut(300, 255, 255, 255);
-    this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => this.scene.start(key, data));
+    goTo(this, key, data, 300);
   }
 }

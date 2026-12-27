@@ -7,6 +7,8 @@ import { BootScene } from './scenes/BootScene';
 import { ChooseScene } from './scenes/ChooseScene';
 import { sfx } from './audio/sfx';
 import { installAudioUnlock } from './audio/unlock';
+import { bindDocumentLang } from './i18n/document';
+import { initLang } from './i18n/i18n';
 import { GatherScene } from './scenes/GatherScene';
 import { BuildScene } from './scenes/BuildScene';
 import { HatchScene } from './scenes/HatchScene';
@@ -26,10 +28,13 @@ async function start(): Promise<void> {
     height: GAME_HEIGHT,
     backgroundColor: '#CFE8F5',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    audio: { noAudio: true }, // all sound goes through our own Sfx
     physics: { default: 'arcade', arcade: { gravity: { x: 0, y: 0 } } },
     scene: [BootScene, TitleScene, ChooseScene, GatherScene, BuildScene, HatchScene, AboutScene, RotateOverlay],
   });
   installAudioUnlock(window, sfx);
+  initLang(navigator.language); // before the title binds; BootScene's call is then a no-op
+  bindDocumentLang(document);
   // Dev-only handle for browser checks; stripped from production builds.
   if (import.meta.env.DEV) (window as unknown as { __nestGame: Phaser.Game }).__nestGame = game;
 }

@@ -1,11 +1,13 @@
 import Phaser from 'phaser';
+import { sfx, type SoundKey } from '../audio/sfx';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config';
 
 /** Shown on top of everything while the screen is in portrait. Pauses the game below. */
 export class RotateOverlay extends Phaser.Scene {
   private layer!: Phaser.GameObjects.Container;
   private blocker!: Phaser.GameObjects.Rectangle;
-  private paused: string[] = [];
+  private paused: Phaser.Scene[] = [];
+  private loop: SoundKey | null = null;
 
   constructor() {
     super('rotate');
@@ -47,14 +49,19 @@ export class RotateOverlay extends Phaser.Scene {
     else this.blocker.disableInteractive();
     this.scene.bringToTop();
     if (portrait) {
-      this.paused = this.scene.manager
-        .getScenes(true)
-        .filter((s) => s !== this)
-        .map((s) => s.scene.key);
-      this.paused.forEach((k) => this.scene.pause(k));
+      // Pause on the next frame, so a scene that is just starting (Boot → Title) is the one paused.
+      this.time.delayedCall(0, () => {
+        if (!this.layer.visible) return;
+        this.paused = this.scene.manager.getScenes(true).filter((sc) => sc !== this);
+        this.paused.forEach((sc) => sc.scene.pause());
+        this.loop = sfx.currentLoop();
+        sfx.stopLoop();
+      });
     } else {
-      this.paused.forEach((k) => this.scene.resume(k));
+      this.paused.filter((sc) => sc.sys.isPaused()).forEach((sc) => sc.scene.resume());
       this.paused = [];
+      if (this.loop) sfx.startLoop(this.loop);
+      this.loop = null;
     }
   }
 }
