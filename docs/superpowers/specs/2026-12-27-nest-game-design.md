@@ -10,7 +10,7 @@ nests, in different places, from different materials. It should be as cute as
 possible and never frustrating. Fun comes from flying around, collecting, and
 watching the nest grow, not from beating a challenge.
 
-Audience (assumed, not confirmed): children of about 6–9. They read a little,
+Audience (confirmed): children of about 6–9. They read a little,
 so on-screen text is very short and always next to a picture. Played on a
 tablet or laptop.
 
@@ -51,8 +51,10 @@ tablet or laptop.
 - Browsers start audio only after the first touch. The title screen's first tap
   unlocks sound.
 - Every sound, image, and bird recording must have a licence that allows use in
-  this game (prefer CC0; CC BY is fine with credit). Credits are listed on an
-  "about" screen.
+  this game (prefer CC0; CC BY is fine with credit). For the real bird songs,
+  CC BY-NC and CC BY-NC-SA recordings are also allowed, because the game stays
+  free with no ads; if it is ever sold, those songs must be replaced. Credits
+  are listed on an "about" screen.
 - Bird facts must be checked against a reliable source before they ship.
 
 ## Approaches considered
@@ -211,8 +213,8 @@ are chosen. Real files replace them through the same sound keys.
 - **Game rules separate from Phaser** (pure TypeScript): which item is correct
   for which bird and layer, carrying limit, layer progress, round complete.
   These rules get automatic tests (Vitest).
-- **Hosting:** static site deployed on every push to `main` (GitHub Pages if
-  the repo is public).
+- **Hosting:** public GitHub repo `stefanromeis/nest-game`, deployed to GitHub
+  Pages on every push to `main`.
 - **Repo:** local git repo in `nest-game` (branch `main`), pushed to the
   owner's GitHub account `stefanromeis`.
 - **Progress tracking:** Linear ONE-88 (team One-and-ai), with sub-issues for
@@ -230,4 +232,4 @@ are chosen. Real files replace them through the same sound keys.
 
 ## Open questions
 
-- Age range is assumed at 6–9; not confirmed by the owner.
+None.
