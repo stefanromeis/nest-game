@@ -39,6 +39,9 @@ export const en = {
   'gather.full': 'Beak is full!',
   'gather.enough': 'Nest has enough!',
   'gather.to_nest': 'Fly to the nest!',
+
+  'build.fly': 'Fly out again',
+  'build.drag': 'Drag it into the nest!',
 } as const;
 
 export type StringKey = keyof typeof en;
@@ -84,4 +87,7 @@ export const de: Record<StringKey, string> = {
   'gather.full': 'Schnabel ist voll!',
   'gather.enough': 'Das Nest hat genug!',
   'gather.to_nest': 'Flieg zum Nest!',
+
+  'build.fly': 'Wieder losfliegen',
+  'build.drag': 'Zieh es ins Nest!',
 };
