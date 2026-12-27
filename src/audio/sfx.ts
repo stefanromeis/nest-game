@@ -1,10 +1,13 @@
 import { safeGet, safeSet } from '../storage';
+import type { BirdId } from '../data/types';
 import { LOOP_INTERVAL_MS, RECIPES, type SoundKey } from './sounds';
 
 export type { SoundKey };
 
 const MUTE_KEY = 'nest.muted';
 const DEFAULT_LOOP_MS = 3000;
+/** Gaps (ms) between chirps in the synth song phrase used when no recording is registered. */
+const SONG_PHRASE_MS = [0, 260, 520, 1100, 1360, 1950];
 
 export class Sfx {
   private ctx: AudioContext | null = null;
@@ -13,6 +16,8 @@ export class Sfx {
   private readonly files = new Map<SoundKey, AudioBuffer>();
   private loopKey: SoundKey | null = null;
   private loopStop: (() => void) | null = null;
+  private readonly songs = new Map<BirdId, AudioBuffer>();
+  private songStop: (() => void) | null = null;
 
   constructor(private readonly createContext: () => AudioContext = () => new AudioContext()) {}
 
@@ -107,6 +112,41 @@ export class Sfx {
 
   registerFile(key: SoundKey, buffer: AudioBuffer): void {
     this.files.set(key, buffer);
+  }
+
+  registerSong(bird: BirdId, buffer: AudioBuffer): void {
+    this.songs.set(bird, buffer);
+  }
+
+  /** Plays the bird's real song if one is registered, else a short chirp phrase. Restarts on repeat taps. */
+  playSong(bird: BirdId): void {
+    this.stopSong();
+    if (!this.ready()) return;
+    const ctx = this.ctx!;
+    const file = this.songs.get(bird);
+    try {
+      if (file) {
+        const src = ctx.createBufferSource();
+        src.buffer = file;
+        src.connect(this.master!);
+        src.start();
+        this.songStop = () => src.stop();
+        return;
+      }
+    } catch {
+      return;
+    }
+    const ids = SONG_PHRASE_MS.map((ms) => setTimeout(() => this.play(`chirp_${bird}`), ms));
+    this.songStop = () => ids.forEach(clearTimeout);
+  }
+
+  stopSong(): void {
+    try {
+      this.songStop?.();
+    } catch {
+      // already stopped
+    }
+    this.songStop = null;
   }
 }
 

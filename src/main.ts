@@ -7,6 +7,8 @@ import { BootScene } from './scenes/BootScene';
 import { ChooseScene } from './scenes/ChooseScene';
 import { GatherScene } from './scenes/GatherScene';
 import { BuildScene } from './scenes/BuildScene';
+import { HatchScene } from './scenes/HatchScene';
+import { AboutScene } from './scenes/AboutScene';
 import { RotateOverlay } from './scenes/RotateOverlay';
 import { TitleScene } from './scenes/TitleScene';
 
@@ -23,7 +25,7 @@ async function start(): Promise<void> {
     backgroundColor: '#CFE8F5',
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     physics: { default: 'arcade', arcade: { gravity: { x: 0, y: 0 } } },
-    scene: [BootScene, TitleScene, ChooseScene, GatherScene, BuildScene, RotateOverlay],
+    scene: [BootScene, TitleScene, ChooseScene, GatherScene, BuildScene, HatchScene, AboutScene, RotateOverlay],
   });
   // Dev-only handle for browser checks; stripped from production builds.
   if (import.meta.env.DEV) (window as unknown as { __nestGame: Phaser.Game }).__nestGame = game;

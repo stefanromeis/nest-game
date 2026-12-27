@@ -42,6 +42,19 @@ export const en = {
 
   'build.fly': 'Fly out again',
   'build.drag': 'Drag it into the nest!',
+
+  'card.listen': 'Listen',
+  'card.again': 'Build again',
+  'card.other': 'Other bird',
+  'fact.robin.1': 'The robin mum builds the nest all by herself.',
+  'fact.robin.2': 'Robins sing all year round, even in winter.',
+  'fact.weaver.1': 'The weaver dad weaves the nest from strips of grass.',
+  'fact.weaver.2': "If the mum doesn't like it, he builds a new one!",
+  'fact.swallow.1': 'Swallows build their nest from hundreds of tiny mud balls.',
+  'fact.swallow.2': 'In autumn they fly all the way to Africa.',
+
+  'about.title': 'Thank you!',
+  'about.back': 'Back',
 } as const;
 
 export type StringKey = keyof typeof en;
@@ -90,4 +103,17 @@ export const de: Record<StringKey, string> = {
 
   'build.fly': 'Wieder losfliegen',
   'build.drag': 'Zieh es ins Nest!',
+
+  'card.listen': 'Anhören',
+  'card.again': 'Nochmal bauen',
+  'card.other': 'Anderer Vogel',
+  'fact.robin.1': 'Die Rotkehlchen-Mama baut das Nest ganz allein.',
+  'fact.robin.2': 'Rotkehlchen singen das ganze Jahr, sogar im Winter.',
+  'fact.weaver.1': 'Der Weberpapa webt das Nest aus Grasstreifen.',
+  'fact.weaver.2': 'Gefällt es der Mama nicht, baut er ein neues!',
+  'fact.swallow.1': 'Schwalben bauen ihr Nest aus Hunderten kleiner Lehmkügelchen.',
+  'fact.swallow.2': 'Im Herbst fliegen sie bis nach Afrika.',
+
+  'about.title': 'Danke!',
+  'about.back': 'Zurück',
 };

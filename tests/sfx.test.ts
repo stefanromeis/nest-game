@@ -105,3 +105,38 @@ describe('Sfx', () => {
     expect(f.started).toBeGreaterThan(0);
   });
 });
+
+describe('Sfx.playSong', () => {
+  it('plays a registered song file for that bird', () => {
+    const f = fakeAudio();
+    const s = new Sfx(() => f.ctx);
+    s.unlock();
+    s.registerSong('robin', {} as AudioBuffer);
+    f.created.length = 0;
+    s.playSong('robin');
+    expect(f.created).toEqual(['source']);
+  });
+
+  it('falls back to a synth chirp phrase when no file is registered', () => {
+    vi.useFakeTimers();
+    const f = fakeAudio();
+    const s = new Sfx(() => f.ctx);
+    s.unlock();
+    f.created.length = 0;
+    s.playSong('weaver');
+    vi.advanceTimersByTime(3000);
+    expect(f.created).not.toContain('source');
+    expect(f.created).toContain('osc');
+  });
+
+  it('is silent and does not throw before unlock or when muted', () => {
+    const f = fakeAudio();
+    const s = new Sfx(() => f.ctx);
+    expect(() => s.playSong('swallow')).not.toThrow();
+    s.unlock();
+    s.setMuted(true);
+    const before = f.started;
+    s.playSong('swallow');
+    expect(f.started).toBe(before);
+  });
+});

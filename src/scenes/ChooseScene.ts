@@ -8,7 +8,7 @@ import { GAME_WIDTH } from '../config';
 import { BIRDS, BIRD_ORDER } from '../data/birds';
 import type { BirdId } from '../data/types';
 import { createRound } from '../logic/round';
-import { makeButton } from '../ui/button';
+import { makeButton, makeIconButton } from '../ui/button';
 import { addHud } from '../ui/hud';
 import { textFor } from '../ui/text';
 
@@ -75,5 +75,17 @@ export class ChooseScene extends Phaser.Scene {
     }, { width: 360, height: 88, size: 40, colour: 0xe8724a });
 
     addHud(this);
+    // About / credits: a friendly round "i" in the top-left corner.
+    makeIconButton(
+      this,
+      60,
+      56,
+      (g) => {
+        g.fillStyle(0x1f3b4d);
+        g.fillCircle(0, -13, 5);
+        g.fillRoundedRect(-4.5, -4, 9, 22, 4);
+      },
+      () => this.scene.start('about'),
+    );
   }
 }
