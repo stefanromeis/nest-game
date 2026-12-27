@@ -18,7 +18,7 @@ Every bird fact and nest detail in the game, with where it was checked (2026-12-
 | Bird | Detail in game | Check |
 |---|---|---|
 | Robin | Cup of leaves and twigs, then moss and grass, lined with hair and roots | Correct (RSPB blog, birdfact.com, Woodland Trust) |
-| Robin | **Site: a tree fork** | **Not accurate.** Robins nest on or near the ground in nooks: tree roots, ivy, shrubs, holes in walls (Natural History Museum, Woodland Trust). Needs new site art; see open items. |
+| Robin | Site: a sheltered nook in an ivy-covered stump, low on the ground | Correct: robins nest on or near the ground in nooks, tree roots, ivy and holes (Natural History Museum, Woodland Trust). Redrawn from an earlier tree fork. |
 | Weaver | Hanging woven ball from green grass and palm strips, soft seed heads and feathers inside | Correct: the female adds the soft lining of short strips, grass heads and feathers (Collias & Collias 1962) |
 | Swallow | Mud half-cup on a barn beam, straw mixed in, lined with feathers | Correct (RSPB swallow page; Wikipedia "Barn swallow") |
 
