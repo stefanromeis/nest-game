@@ -1,0 +1,73 @@
+export const en = {
+  'game.title': 'Nest Builder',
+  'title.play': 'Play',
+  'choose.title': 'Choose your bird',
+  'choose.start': 'Start building',
+
+  'bird.robin.name': 'Robin',
+  'bird.weaver.name': 'Weaver',
+  'bird.swallow.name': 'Swallow',
+
+  'region.garden': 'Garden',
+  'region.savanna': 'Savanna',
+  'region.barn': 'Barn',
+
+  'material.leaves_twigs': 'Leaves and twigs',
+  'material.moss_grass': 'Moss and grass',
+  'material.hair_roots': 'Hair and roots',
+  'material.green_grass': 'Green grass strips',
+  'material.palm_strips': 'Palm leaf strips',
+  'material.seed_heads_feathers': 'Soft seed heads',
+  'material.mud_pellets': 'Mud pellets',
+  'material.straw_stems': 'Straw and stems',
+  'material.feathers': 'Feathers',
+  'material.pine_cone': 'Pine cone',
+  'material.plastic_bag': 'Plastic bag',
+  'material.stone': 'Stone',
+  'material.thorny_twig': 'Thorny twig',
+  'material.big_leaf': 'Big leaf',
+
+  'wrong.pine_cone': 'Too bumpy for a nest!',
+  'wrong.plastic_bag': 'Plastic is litter, not a nest!',
+  'wrong.stone': 'Way too heavy!',
+  'wrong.thorny_twig': 'Ouch, too prickly!',
+  'wrong.big_leaf': "Leaves don't stick to walls!",
+} as const;
+
+export type StringKey = keyof typeof en;
+
+export const de: Record<StringKey, string> = {
+  'game.title': 'Nestbauer',
+  'title.play': 'Spielen',
+  'choose.title': 'Wähle deinen Vogel',
+  'choose.start': "Los geht's",
+
+  'bird.robin.name': 'Rotkehlchen',
+  'bird.weaver.name': 'Webervogel',
+  'bird.swallow.name': 'Rauchschwalbe',
+
+  'region.garden': 'Garten',
+  'region.savanna': 'Savanne',
+  'region.barn': 'Scheune',
+
+  'material.leaves_twigs': 'Laub und Zweige',
+  'material.moss_grass': 'Moos und Gras',
+  'material.hair_roots': 'Haare und Wurzeln',
+  'material.green_grass': 'Grüne Grasstreifen',
+  'material.palm_strips': 'Palmblattstreifen',
+  'material.seed_heads_feathers': 'Weiche Grasrispen',
+  'material.mud_pellets': 'Lehmkügelchen',
+  'material.straw_stems': 'Stroh und Halme',
+  'material.feathers': 'Federn',
+  'material.pine_cone': 'Kiefernzapfen',
+  'material.plastic_bag': 'Plastiktüte',
+  'material.stone': 'Stein',
+  'material.thorny_twig': 'Dorniger Zweig',
+  'material.big_leaf': 'Großes Blatt',
+
+  'wrong.pine_cone': 'Zu holprig fürs Nest!',
+  'wrong.plastic_bag': 'Plastik ist Müll, kein Nest!',
+  'wrong.stone': 'Viel zu schwer!',
+  'wrong.thorny_twig': 'Autsch, zu stachelig!',
+  'wrong.big_leaf': 'Blätter kleben nicht an Wänden!',
+};
