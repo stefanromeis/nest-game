@@ -32,6 +32,7 @@ export const en = {
   'wrong.stone': 'Way too heavy!',
   'wrong.thorny_twig': 'Ouch, too prickly!',
   'wrong.big_leaf': "Leaves don't stick to walls!",
+  'wrong.not_mine': 'Not for this nest!',
 } as const;
 
 export type StringKey = keyof typeof en;
@@ -70,4 +71,5 @@ export const de: Record<StringKey, string> = {
   'wrong.stone': 'Viel zu schwer!',
   'wrong.thorny_twig': 'Autsch, zu stachelig!',
   'wrong.big_leaf': 'Blätter kleben nicht an Wänden!',
+  'wrong.not_mine': 'Nicht für dieses Nest!',
 };
