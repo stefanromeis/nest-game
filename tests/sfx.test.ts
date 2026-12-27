@@ -140,3 +140,33 @@ describe('Sfx.playSong', () => {
     expect(f.started).toBe(before);
   });
 });
+
+describe('Sfx song files', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('loads a song source after unlock and then plays the file', async () => {
+    const fetchMock = vi.fn(() => Promise.resolve({ ok: true, arrayBuffer: () => Promise.resolve(new ArrayBuffer(8)) }));
+    vi.stubGlobal('fetch', fetchMock);
+    const f = fakeAudio();
+    const s = new Sfx(() => f.ctx);
+    s.addSongSource('robin', 'audio/robin-song.m4a');
+    expect(fetchMock).not.toHaveBeenCalled();
+    s.unlock();
+    await vi.waitFor(() => expect(s.hasSong('robin')).toBe(true));
+    expect(fetchMock).toHaveBeenCalledWith('audio/robin-song.m4a');
+    f.created.length = 0;
+    s.playSong('robin');
+    expect(f.created).toEqual(['source']);
+  });
+
+  it('keeps the synth phrase when a song file fails to load', async () => {
+    vi.stubGlobal('fetch', vi.fn(() => Promise.reject(new Error('offline'))));
+    const f = fakeAudio();
+    const s = new Sfx(() => f.ctx);
+    s.addSongSource('swallow', 'audio/swallow-song.m4a');
+    s.unlock();
+    await new Promise((r) => setTimeout(r, 0));
+    expect(s.hasSong('swallow')).toBe(false);
+    expect(() => s.playSong('swallow')).not.toThrow();
+  });
+});

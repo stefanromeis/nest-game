@@ -52,6 +52,7 @@ export function fakeAudio(initialState: FakeCtx['state'] = 'running'): FakeCtx {
     createBiquadFilter: () => node('filter'),
     createBufferSource: () => node('source'),
     createBuffer: (_c: number, n: number) => ({ getChannelData: () => new Float32Array(n), duration: n / 44100 }),
+    decodeAudioData: (data: ArrayBuffer) => Promise.resolve({ duration: data.byteLength, decoded: true }),
   };
   rec.ctx = ctx as unknown as AudioContext;
   return rec;

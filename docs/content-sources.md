@@ -37,4 +37,14 @@ Every bird fact and nest detail in the game, with where it was checked (2026-12-
 
 ## Sounds and songs
 
-Not chosen yet. Every file needs the owner's OK before download. Allowed licences: CC0 or CC BY for effects; songs may also be CC BY-NC or CC BY-NC-SA.
+Allowed licences: CC0 or CC BY for effects; songs may also be CC BY-NC or CC BY-NC-SA. Files were chosen and downloaded by the owner; licences were read from each xeno-canto page on 2026-12-27.
+
+| Game file | Recording | Recordist | Licence | Notes |
+|---|---|---|---|---|
+| public/audio/robin-song.m4a | [XC1197570](https://xeno-canto.org/1197570) European robin, song, Greece | Walter Wallner | CC BY-NC-SA 4.0 | quality A, no playback; converted to AAC 64 kbps mono |
+| public/audio/swallow-song.m4a | [XC1200785](https://xeno-canto.org/1200785) Barn swallow, song, Sweden | Petter Westberg | CC BY-NC-SA 4.0 | quality A; black-headed gull in background; converted to AAC 64 kbps mono |
+
+Also checked, not used: XC1197154 and XC1197155 (Walter Wallner, CC BY-NC-SA 4.0, playback used), XC1200786 (Petter Westberg, CC BY-NC-SA 4.0).
+Rejected: XC958781 (CC BY-NC-ND 4.0: no changes allowed), XC752989 (long-tailed widowbird, not the weaver the game shows).
+
+Weaver: no recording yet, so it uses the synth chirp phrase. Sound effects: all still synthesised in code.

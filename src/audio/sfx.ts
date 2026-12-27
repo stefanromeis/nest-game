@@ -18,6 +18,7 @@ export class Sfx {
   private loopStop: (() => void) | null = null;
   private readonly songs = new Map<BirdId, AudioBuffer>();
   private songStop: (() => void) | null = null;
+  private readonly songSources = new Map<BirdId, string>();
 
   constructor(private readonly createContext: () => AudioContext = () => new AudioContext()) {}
 
@@ -29,6 +30,7 @@ export class Sfx {
         this.master = this.ctx.createGain();
         this.master.gain.value = this.muted ? 0 : 1;
         this.master.connect(this.ctx.destination);
+        this.loadSongs();
       }
       if (this.ctx.state === 'suspended') {
         this.ctx.resume().then(
@@ -112,6 +114,32 @@ export class Sfx {
 
   registerFile(key: SoundKey, buffer: AudioBuffer): void {
     this.files.set(key, buffer);
+  }
+
+  /** A song file to fetch and decode once audio is unlocked (decoding needs the audio context). */
+  addSongSource(bird: BirdId, url: string): void {
+    this.songSources.set(bird, url);
+    if (this.ctx) this.loadSongs();
+  }
+
+  hasSong(bird: BirdId): boolean {
+    return this.songs.has(bird);
+  }
+
+  private loadSongs(): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    for (const [bird, url] of this.songSources) {
+      this.songSources.delete(bird);
+      fetch(url)
+        .then((r) => {
+          if (!r.ok) throw new Error(`song ${url}: ${r.status}`);
+          return r.arrayBuffer();
+        })
+        .then((data) => ctx.decodeAudioData(data))
+        .then((buffer) => this.registerSong(bird, buffer))
+        .catch(() => undefined); // no file: the synth phrase stays
+    }
   }
 
   registerSong(bird: BirdId, buffer: AudioBuffer): void {
