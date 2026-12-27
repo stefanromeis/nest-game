@@ -139,13 +139,19 @@ Facts below are design input and must be checked before release.
 | Region | Garden, Europe | Savanna, Africa | Farm and barn, Europe |
 | Nest site | Fork in a hedge or garden tree | Hanging from the tip of a thin branch, over water or open ground | On a beam under the barn roof |
 | Nest shape | Open cup | Woven ball hanging down, entrance tube at the bottom | Half-cup of mud stuck to the wall |
-| Layer 1 | Dead leaves and twigs (base) | Grass strips knotted onto the twig, then a ring | Mud pellets stuck to the wall |
-| Layer 2 | Moss and grass (walls) | Woven round chamber | More mud pellets with grass stems (cup) |
-| Layer 3 | Hair and fine roots (soft lining) | Entrance tube woven below | Feathers and straw (lining) |
+| Layer 1 | Dead leaves and twigs (base) | Fresh green grass strips: knot on the twig, then a ring | Mud pellets stuck to the wall |
+| Layer 2 | Moss and grass (walls) | Palm leaf strips: round chamber and entrance tube | Straw and grass stems, mixed into the mud to make the cup strong |
+| Layer 3 | Hair and fine roots (soft lining) | Soft grass seed heads and feathers (lining) | Feathers (soft lining) |
 | Wrong items | Pine cone, plastic bag, stone | Stone, thorny twig, plastic bag | Big leaves, pine cone, plastic bag |
 | Background sound | Garden birds, light wind | Crickets, distant savanna birds | Barn swallows, hens, distant cow |
 
 The plastic bag is wrong for every bird, with a gentle message about litter.
+
+Every layer has its own material, so the "locked until its layer" rule always
+works and Gather looks different as the nest grows. *(Builder's call, from the
+review: the weaver's woven look comes from how the nest is drawn as it grows,
+not from a separate weaving mini-game. A weaving interaction is a possible
+later addition.)*
 
 ### Look
 
@@ -182,6 +188,10 @@ Real bird songs (one per bird) play from the "listen" button on the fact card.
 Sources: free libraries with CC0/CC BY licences; for real songs, recordings
 whose licence allows this use, with credit on the about screen.
 
+*(Builder's call)* The first playable version may use placeholder sounds
+generated in code (Web Audio), so the game can be played before the real files
+are chosen. Real files replace them through the same sound keys.
+
 ### Text and languages
 
 - All text lives in two word lists (`de`, `en`) keyed by id. No text is
@@ -201,10 +211,12 @@ whose licence allows this use, with credit on the about screen.
 - **Game rules separate from Phaser** (pure TypeScript): which item is correct
   for which bird and layer, carrying limit, layer progress, round complete.
   These rules get automatic tests (Vitest).
-- **Hosting:** GitHub repo `nest-game`, deployed as a static site via GitHub
-  Pages on every push to `main`.
-- **Progress tracking:** Linear ONE-88, with sub-issues for the pieces of work
-  once the plan exists.
+- **Hosting:** static site deployed on every push to `main` (GitHub Pages if
+  the repo is public).
+- **Repo:** local git repo in `nest-game` (branch `main`), pushed to the
+  owner's GitHub account `stefanromeis`.
+- **Progress tracking:** Linear ONE-88 (team One-and-ai), with sub-issues for
+  the pieces of work, created from the plan.
 
 ## Left to the builder
 
