@@ -1,0 +1,33 @@
+{
+  "name": "nest-game",
+  "version": "0.1.0",
+  "description": "A cute 2D bird nest-building learning game for kids",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stefanromeis/nest-game.git"
+  },
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/stefanromeis/nest-game/issues"
+  },
+  "homepage": "https://github.com/stefanromeis/nest-game#readme",
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}
