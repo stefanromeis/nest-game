@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   CARRY_LIMIT,
+  canFlyOut,
   createRound,
   isComplete,
   layerFill,
@@ -138,5 +139,18 @@ describe('round rules', () => {
     s = pick(pick(s, 'leaves_twigs'), 'leaves_twigs');
     s = placeOne(placeOne(s).state).state;
     expect(layerFill(s)).toBe(0.5);
+  });
+});
+
+describe('canFlyOut', () => {
+  it('allows flying out while the nest is unfinished', () => {
+    expect(canFlyOut(createRound('robin'))).toBe(true);
+  });
+
+  it('refuses to fly out once the last item is placed (the egg comes next)', () => {
+    const last: RoundState = { birdId: 'swallow', layerIndex: 2, placedInLayer: 3, carried: ['feathers'] };
+    const { state, roundComplete } = placeOne(last);
+    expect(roundComplete).toBe(true);
+    expect(canFlyOut(state)).toBe(false);
   });
 });

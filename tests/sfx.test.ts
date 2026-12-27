@@ -170,3 +170,16 @@ describe('Sfx song files', () => {
     expect(() => s.playSong('swallow')).not.toThrow();
   });
 });
+
+describe('Sfx after an interruption', () => {
+  it('resumes a context that was suspended after running, on the next unlock', () => {
+    const f = fakeAudio();
+    const s = new Sfx(() => f.ctx);
+    s.unlock();
+    f.state = 'suspended'; // iOS: screen lock, call, tab in background
+    s.play('pop');
+    const before = f.resumeCalls;
+    s.unlock();
+    expect(f.resumeCalls).toBe(before + 1);
+  });
+});

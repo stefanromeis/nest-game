@@ -79,3 +79,8 @@ export function layerFill(s: RoundState): number {
   if (isComplete(s)) return 1;
   return s.placedInLayer / bird(s).layers[s.layerIndex]!.itemsNeeded;
 }
+
+/** Flying out is only for fetching more; once the nest is finished the egg comes next. */
+export function canFlyOut(s: RoundState): boolean {
+  return !isComplete(s);
+}

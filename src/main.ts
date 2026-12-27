@@ -5,6 +5,8 @@ import Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from './config';
 import { BootScene } from './scenes/BootScene';
 import { ChooseScene } from './scenes/ChooseScene';
+import { sfx } from './audio/sfx';
+import { installAudioUnlock } from './audio/unlock';
 import { GatherScene } from './scenes/GatherScene';
 import { BuildScene } from './scenes/BuildScene';
 import { HatchScene } from './scenes/HatchScene';
@@ -27,6 +29,7 @@ async function start(): Promise<void> {
     physics: { default: 'arcade', arcade: { gravity: { x: 0, y: 0 } } },
     scene: [BootScene, TitleScene, ChooseScene, GatherScene, BuildScene, HatchScene, AboutScene, RotateOverlay],
   });
+  installAudioUnlock(window, sfx);
   // Dev-only handle for browser checks; stripped from production builds.
   if (import.meta.env.DEV) (window as unknown as { __nestGame: Phaser.Game }).__nestGame = game;
 }

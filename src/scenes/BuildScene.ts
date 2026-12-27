@@ -9,7 +9,7 @@ import { drawLandscape } from '../art/scenery';
 import { GAME_HEIGHT, GAME_WIDTH } from '../config';
 import { BIRDS } from '../data/birds';
 import type { BirdDef } from '../data/types';
-import { isComplete, layerFill, placeOne, type RoundState } from '../logic/round';
+import { canFlyOut, isComplete, layerFill, placeOne, type RoundState } from '../logic/round';
 import { makeButton } from '../ui/button';
 import { addHud } from '../ui/hud';
 import { textFor } from '../ui/text';
@@ -131,6 +131,11 @@ export class BuildScene extends Phaser.Scene {
     }
     const zone = this.nest.zone(this.round.layerIndex);
     this.round = result.state;
+    // Lock at once: the finish animation takes a moment, and a tap on "fly out" then must not escape.
+    if (result.roundComplete) {
+      this.finished = true;
+      this.flyButton.setVisible(false);
+    }
     obj.disableInteractive();
     this.trayItems = this.trayItems.filter((t) => t !== obj);
     const layer = this.bird.layers[Math.min(this.round.layerIndex - (result.layerCompleted ? 1 : 0), 2)]!;
@@ -192,7 +197,8 @@ export class BuildScene extends Phaser.Scene {
   }
 
   private flyOut(): void {
-    if (this.finished) return;
+    if (this.finished || !canFlyOut(this.round)) return;
+    this.finished = true; // leaving: refuse further drops and taps during the fade
     // Items still in the tray stay carried: nothing is lost.
     this.cameras.main.fadeOut(250, 255, 255, 255);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () =>
